@@ -17,6 +17,7 @@
 html { scroll-behavior: smooth; }
 html, body { margin: 0; }
 body {
+  position: relative;
   background: var(--bg);
   color: var(--fg);
   font: 16px/1.6 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -27,7 +28,8 @@ a { color: inherit; }
 ::selection { background: var(--a1); color: #fff; }
 
 /* ---------- background ---------- */
-.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg { position: absolute; top: 0; left: 0; right: 0; height: 1400px; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: linear-gradient(transparent, var(--bg)); }
 .bg::before {
   content: ""; position: absolute; inset: 0;
   background-image:
@@ -127,7 +129,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); letter-spacing: -0.035em; line-height:
   filter: blur(10px);
 }
 .stat { font-size: 64px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-top: 10px; }
-.stat small { font-size: 18px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.stat span { color: var(--a1); margin-left: 2px; }
 
 /* ---------- apps ---------- */
 .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -165,7 +167,7 @@ footer a { text-decoration: none; }
 footer a:hover { color: var(--fg); }
 
 /* ---------- reveal ---------- */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- document pages ---------- */
@@ -182,12 +184,36 @@ footer a:hover { color: var(--fg); }
   .t-wide, .t-narrow, .t-third { grid-column: span 6; }
   .company { grid-template-columns: 1fr; }
   .links a:not(.keep) { display: none; }
-  .hero { padding: 88px 0 64px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 18px; }
+  .nav .wrap { height: 56px; }
+  .hero { padding: 56px 0 40px; text-align: left; }
+  .hero h1 { margin: 22px 0 18px; font-size: clamp(40px, 12vw, 56px); }
+  .lead { margin: 0; font-size: 17px; }
+  .cta { justify-content: flex-start; margin-top: 28px; }
+  .cta .btn { flex: 1 1 100%; justify-content: center; }
+  section { padding: 40px 0; }
+  h2 { margin: 10px 0 24px; font-size: 30px; }
+  .bento { gap: 12px; }
+  .tile { min-height: 0; padding: 22px; }
+  .tile h3 { margin-top: 14px; font-size: 19px; }
+  .t-third.stat-tile { display: flex; align-items: center; gap: 18px; }
+  .stat { font-size: 52px; margin: 0; }
+  .apps { gap: 12px; }
+  .app { padding: 16px; gap: 14px; }
+  .app .icon { width: 60px; height: 60px; border-radius: 17px; }
+  .panel { padding: 22px; }
+  .facts { gap: 16px; }
+  .orb.o1 { width: 340px; height: 340px; top: -140px; left: -140px; }
+  .orb.o2 { width: 300px; height: 300px; right: -170px; }
+  .orb.o3 { display: none; }
+  footer .wrap { flex-direction: column; }
 }
 @media (max-width: 520px) {
   .facts { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
